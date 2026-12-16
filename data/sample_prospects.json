@@ -1,0 +1,42 @@
+[
+  {
+    "nombre_negocio": "Restaurante La Chaya Maya",
+    "ciudad": "Mérida",
+    "categoria": "restaurante yucateco",
+    "telefono": "9999284780",
+    "email": null,
+    "sitio_web": "http://www.lachayamaya.com/"
+  },
+  {
+    "nombre_negocio": "Restaurante La Mata",
+    "ciudad": "Mérida",
+    "categoria": "restaurante",
+    "telefono": "9992709120",
+    "email": null,
+    "sitio_web": "https://www.surenohotel.com/restaurante-hotel-sure%C3%B1o-merida"
+  },
+  {
+    "nombre_negocio": "Teya Santa Lucía - Restaurante Yucateco",
+    "ciudad": "Mérida",
+    "categoria": "restaurante yucateco",
+    "telefono": "9993682726",
+    "email": null,
+    "sitio_web": "https://haciendateya.com/"
+  },
+  {
+    "nombre_negocio": "Restaurante Legado 32, Paseo de Montejo, Centro",
+    "ciudad": "Mérida",
+    "categoria": "restaurante",
+    "telefono": "9994094943",
+    "email": null,
+    "sitio_web": "https://www.instagram.com/legado32mx/"
+  },
+  {
+    "nombre_negocio": "Origen: Unión Gastronómica del Fuego",
+    "ciudad": "Mérida",
+    "categoria": "restaurante",
+    "telefono": "9995909088",
+    "email": null,
+    "sitio_web": "https://linktr.ee/origen.ugf"
+  }
+]
