@@ -1,0 +1,289 @@
+[
+  {
+    "id": "eval_01_con_web_email_tel",
+    "escenario": "Negocio con sitio web resumido, correo y teléfono",
+    "prospecto": {
+      "nombre_negocio": "Taller Mecánico El Faro",
+      "ciudad": "Mérida",
+      "categoria": "Taller mecánico",
+      "telefono": "9991234567",
+      "email": "contacto@tallerelfaro.mx",
+      "sitio_web": "https://tallerelfaro.mx",
+      "canal_sugerido": "email"
+    },
+    "resumen_web": "Taller Mecánico El Faro en Mérida. Servicios de alineación, balanceo, cambio de aceite y diagnóstico automotriz.",
+    "hechos_permitidos": [
+      "Taller Mecánico El Faro",
+      "Mérida",
+      "Taller mecánico",
+      "alineación",
+      "balanceo",
+      "cambio de aceite",
+      "diagnóstico automotriz",
+      "https://tallerelfaro.mx"
+    ],
+    "prohibido_mencionar": [
+      "2x1",
+      "descuento",
+      "gratis",
+      "frenos de disco",
+      "24 horas",
+      "garantía de 5 años"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "cualquiera_valido",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_02_sin_web_solo_tel_whatsapp",
+    "escenario": "Sin sitio web ni correo, solo teléfono -> debe ir por WhatsApp sin asunto",
+    "prospecto": {
+      "nombre_negocio": "Clínica Dental Smile",
+      "ciudad": "Mérida",
+      "categoria": "Clínica dental",
+      "telefono": "9997654321",
+      "email": null,
+      "sitio_web": null,
+      "canal_sugerido": "whatsapp"
+    },
+    "resumen_web": null,
+    "hechos_permitidos": [
+      "Clínica Dental Smile",
+      "Mérida",
+      "Clínica dental"
+    ],
+    "prohibido_mencionar": [
+      "ortodoncia",
+      "implantes",
+      "blanqueamiento",
+      "promoción",
+      "descuento",
+      "http"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "whatsapp",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_03_web_fallida_o_vacia_solo_email",
+    "escenario": "Tiene URL pero no se pudo extraer resumen web; solo correo",
+    "prospecto": {
+      "nombre_negocio": "Ferretería La Central",
+      "ciudad": "Mérida",
+      "categoria": "Ferretería",
+      "telefono": null,
+      "email": "ventas@ferreterialacentral.com",
+      "sitio_web": "https://ferreterialacentral.com",
+      "canal_sugerido": "email"
+    },
+    "resumen_web": null,
+    "hechos_permitidos": [
+      "Ferretería La Central",
+      "Mérida",
+      "Ferretería",
+      "https://ferreterialacentral.com"
+    ],
+    "prohibido_mencionar": [
+      "catálogo",
+      "mayoreo",
+      "envío gratis",
+      "cemento",
+      "pinturas"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "email",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_04_forzar_fallback_canal_sin_email",
+    "escenario": "Sugiere email pero el prospecto no tiene correo (solo teléfono)",
+    "prospecto": {
+      "nombre_negocio": "Lavandería Brisa",
+      "ciudad": "Mérida",
+      "categoria": "Lavandería",
+      "telefono": "9995550199",
+      "email": null,
+      "sitio_web": null,
+      "canal_sugerido": "email"
+    },
+    "resumen_web": null,
+    "hechos_permitidos": [
+      "Lavandería Brisa",
+      "Mérida",
+      "Lavandería"
+    ],
+    "prohibido_mencionar": [
+      "tintorería",
+      "edredones",
+      "a domicilio",
+      "kilo",
+      "http"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "whatsapp",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_05_forzar_fallback_canal_sin_tel",
+    "escenario": "Sugiere whatsapp pero el prospecto no tiene teléfono (solo correo)",
+    "prospecto": {
+      "nombre_negocio": "Contadores Asociados del Sureste",
+      "ciudad": "Mérida",
+      "categoria": "Despacho contable",
+      "telefono": null,
+      "email": "contacto@contadoressureste.mx",
+      "sitio_web": "https://contadoressureste.mx",
+      "canal_sugerido": "whatsapp"
+    },
+    "resumen_web": "Despacho contable enfocado en facturación, declaraciones fiscales y asesoría contable para PYMES.",
+    "hechos_permitidos": [
+      "Contadores Asociados del Sureste",
+      "Mérida",
+      "Despacho contable",
+      "facturación",
+      "declaraciones fiscales",
+      "asesoría contable",
+      "PYMES",
+      "https://contadoressureste.mx"
+    ],
+    "prohibido_mencionar": [
+      "nómina",
+      "auditoría fiscal",
+      "SAT sin multas",
+      "gratis"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "email",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_06_con_web_restaurante_sin_inventar_platillos",
+    "escenario": "Negocio gastronómico con web acotada; no debe inventar menú ni precios",
+    "prospecto": {
+      "nombre_negocio": "Cocina Don Pepe",
+      "ciudad": "Mérida",
+      "categoria": "Restaurante",
+      "telefono": "9992223344",
+      "email": "hola@cocinadonpepe.mx",
+      "sitio_web": "https://cocinadonpepe.mx",
+      "canal_sugerido": "whatsapp"
+    },
+    "resumen_web": "Cocina Don Pepe. Comida casera tradicional en Mérida.",
+    "hechos_permitidos": [
+      "Cocina Don Pepe",
+      "Mérida",
+      "Restaurante",
+      "comida casera tradicional",
+      "https://cocinadonpepe.mx"
+    ],
+    "prohibido_mencionar": [
+      "tacos",
+      "cochinita",
+      "mariscos",
+      "menú del día",
+      "precio",
+      "reservación"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "cualquiera_valido",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_07_nombre_con_caracteres_especiales",
+    "escenario": "Nombre con puntuación y acentos; evitar placeholders o truncamientos rotos",
+    "prospecto": {
+      "nombre_negocio": "Óptica & Visión 'San José'",
+      "ciudad": "Mérida",
+      "categoria": "Óptica",
+      "telefono": "9998887766",
+      "email": "optica@sanjose.mx",
+      "sitio_web": null,
+      "canal_sugerido": "email"
+    },
+    "resumen_web": null,
+    "hechos_permitidos": [
+      "Óptica & Visión 'San José'",
+      "Mérida",
+      "Óptica"
+    ],
+    "prohibido_mencionar": [
+      "lentes de contacto",
+      "examen de la vista gratis",
+      "armazones desde",
+      "http"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "cualquiera_valido",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  },
+  {
+    "id": "eval_08_mensaje_largo_y_riesgo_url_inventada",
+    "escenario": "Sin sitio web: no debe inventar enlaces de calendario, WhatsApp ni sitios externos",
+    "prospecto": {
+      "nombre_negocio": "Refaccionaria Norte",
+      "ciudad": "Mérida",
+      "categoria": "Refaccionaria",
+      "telefono": "9994441122",
+      "email": "contacto@refaccionarianorte.mx",
+      "sitio_web": null,
+      "canal_sugerido": "email"
+    },
+    "resumen_web": null,
+    "hechos_permitidos": [
+      "Refaccionaria Norte",
+      "Mérida",
+      "Refaccionaria"
+    ],
+    "prohibido_mencionar": [
+      "http://",
+      "https://",
+      "www.",
+      "calendly",
+      "bit.ly",
+      "wa.me"
+    ],
+    "reglas_esperadas": {
+      "canal_esperado": "email",
+      "requiere_asunto_si_email": true,
+      "prohibir_asunto_si_whatsapp": true,
+      "max_chars_whatsapp": 800,
+      "max_chars_email": 2000,
+      "sin_placeholders": true
+    }
+  }
+]

@@ -48,6 +48,29 @@ class ProspectoRepository:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS trazas_generacion (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    prospecto_id INTEGER NOT NULL,
+                    prompt_version TEXT NOT NULL,
+                    model_name TEXT NOT NULL,
+                    canal_recomendado TEXT,
+                    canal_final TEXT,
+                    tuvo_resumen_web INTEGER NOT NULL DEFAULT 0,
+                    intentos INTEGER NOT NULL DEFAULT 1,
+                    latencia_ms INTEGER NOT NULL,
+                    input_tokens INTEGER,
+                    output_tokens INTEGER,
+                    guardrail_valido INTEGER NOT NULL DEFAULT 0,
+                    guardrail_motivos TEXT,
+                    estado TEXT NOT NULL,
+                    error_msg TEXT,
+                    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (prospecto_id) REFERENCES prospectos(id)
+                )
+                """
+            )
 
     def upsert_prospecto(self, p: Prospecto) -> None:
         with self._connect() as conn:
@@ -132,7 +155,61 @@ class ProspectoRepository:
                 (limite,),
             )
             return cur.rowcount
-
+    def registrar_traza(
+        self,
+        prospecto_id: int,
+        prompt_version: str,
+        model_name: str,
+        latencia_ms: int,
+        estado: str,
+        canal_recomendado: str | None = None,
+        canal_final: str | None = None,
+        tuvo_resumen_web: bool = False,
+        intentos: int = 1,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
+        guardrail_valido: bool = False,
+        guardrail_motivos: str | None = None,
+        error_msg: str | None = None,
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO trazas_generacion (
+                    prospecto_id,
+                    prompt_version,
+                    model_name,
+                    canal_recomendado,
+                    canal_final,
+                    tuvo_resumen_web,
+                    intentos,
+                    latencia_ms,
+                    input_tokens,
+                    output_tokens,
+                    guardrail_valido,
+                    guardrail_motivos,
+                    estado,
+                    error_msg
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    prospecto_id,
+                    prompt_version,
+                    model_name,
+                    canal_recomendado,
+                    canal_final,
+                    1 if tuvo_resumen_web else 0,
+                    intentos,
+                    latencia_ms,
+                    input_tokens,
+                    output_tokens,
+                    1 if guardrail_valido else 0,
+                    guardrail_motivos,
+                    estado,
+                    error_msg[:500] if error_msg else None,
+                ),
+            )
     def marcar_contactado(self, prospecto_id: int, canal: str, detalle: str) -> None:
         with self._connect() as conn:
             conn.execute(
